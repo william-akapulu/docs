@@ -75,7 +75,7 @@ from livekit_akapulu import AvatarSession
 
 avatar = AvatarSession(show_ai_label=True)
 await avatar.start(agent_session, ctx.room)
-await avatar.wait_until_call_ready()
+await avatar.wait_for_join()
 ```
 
 `AvatarSession.start` mints the Avatar participant JWT (`publish_on_behalf` of your agent), `POST /api/live-sessions/` with `transport=livekit`, opens the worker sockets, and forwards assistant PCM.
@@ -85,12 +85,12 @@ When Django (or your server) already created the conversation session and Avatar
 ```python
 avatar = AvatarSession(session_id=session_id)
 await avatar.start(agent_session, room)
-await avatar.wait_until_call_ready()
+await avatar.wait_for_join()
 ```
 
-Keep the loading UI up until `call_is_ready` is true. `wait_until_call_ready()` waits until this session has decoded enough Avatar video frames.
+Keep the loading UI up until `call_is_ready` is true. `wait_for_join()` waits until the Avatar participant has joined and published a video track.
 
-Mute caller audio into STT until that ready gate: after `session.start`, call `session.input.set_audio_enabled(False)`, then unmute after `wait_until_call_ready`.
+Mute caller audio into STT until that ready gate: after `session.start`, call `session.input.set_audio_enabled(False)`, then unmute after `wait_for_join`.
 
 ## Loading status
 
