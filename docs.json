@@ -27,15 +27,15 @@
     },
     {
       "source": "/blog/welcome-to-the-akapulu-blog",
-      "destination": "https://blog.akapulu.com/what-is-akapulu-labs"
+      "destination": "/quickstart"
     },
     {
       "source": "/blog/what-is-akapulu",
-      "destination": "https://blog.akapulu.com/what-is-akapulu-labs"
+      "destination": "/quickstart"
     },
     {
       "source": "/blog/what-is-akapulu/what-is-akapulu",
-      "destination": "https://blog.akapulu.com/what-is-akapulu-labs"
+      "destination": "/quickstart"
     }
   ],
   "colors": {
